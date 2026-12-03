@@ -42,7 +42,7 @@ class TestHTMLNode(unittest.TestCase):
         node = LeafNode("a", "Click me!", {"href": "https://www.boot.dev"})
         self.assertEqual(
             node.__repr__(),
-            "LeafNode( tag = a value = Click me! props = {'href': 'https://www.boot.dev'})"
+            "LeafNode(tag = a value = Click me! props = {'href': 'https://www.boot.dev'})"
         )
 
     # Test ParentNode
