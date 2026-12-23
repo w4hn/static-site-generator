@@ -1,9 +1,11 @@
-from textnode import TextNode, TextType
+from static_copy import copy_to_dir
+
+destination = "./public"
+source = "./static"
 
 
 def main():
-    dummynode = TextNode("testtext des dummys", TextType.LINK, "teds")
-    print(dummynode)
+    copy_to_dir(source, destination)
 
 
 if __name__ == "__main__":
