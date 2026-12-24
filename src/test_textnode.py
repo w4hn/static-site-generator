@@ -67,7 +67,7 @@ class TestTextNode(unittest.TestCase):
         html_node = text_node_to_html_node(node)
         self.assertEqual(html_node.tag, "img")
         self.assertEqual(html_node.props_to_html(), ' src="https://www.funnyimage.com" alt="This is a image text node"')
-        self.assertEqual(html_node.value, None)
+        self.assertEqual(html_node.value, "")
 
 
 if __name__ == "__main__":

@@ -47,6 +47,6 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
         case TextType.IMAGE:
             if text_node.url is None:
                 raise Exception("invalid URL")
-            return LeafNode("img", None, {"src": text_node.url, "alt": text_node.text})
+            return LeafNode("img", "", {"src": text_node.url, "alt": text_node.text})
         case _:
             raise Exception(f"Not a valid text type: {text_node.text_type}")

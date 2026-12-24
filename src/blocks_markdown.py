@@ -68,7 +68,7 @@ def markdown_to_html_node(markdown: str) -> ParentNode:
         html_node = block_to_parent_node(block)
         children.append(html_node)
 
-    return ParentNode("div", children)
+    return ParentNode("div", children, None)
 
 
 def block_to_parent_node(block: str) -> ParentNode:
@@ -162,3 +162,11 @@ def ul_to_html_node(block: str) -> ParentNode:
         children = text_to_children(text)
         html_points.append(ParentNode("li", children))
     return ParentNode("ul", html_points)
+
+
+def extract_title(markdown: str) -> str:
+    lines = markdown.split("\n")
+    title_line = lines[0]
+    if not title_line.startswith("#"):
+        raise ValueError("invalid title")
+    return title_line.lstrip("# ")

@@ -13,7 +13,7 @@ class HTMLNode:
         self.props = props
 
     def to_html(self):
-        raise NotImplementedError()
+        raise NotImplementedError("to_html not implemented")
 
     def props_to_html(self) -> str:
         if self.props is None:
@@ -22,8 +22,6 @@ class HTMLNode:
         for prop in self.props:
             props_html += f' {prop}="{self.props[prop]}"'
         return props_html
-
-        return f' href="{self.props["href"]}" target="{self.props["target"]}"'
 
     def __repr__(self) -> str:
         return f"HTMLNode(tag = {self.tag} value = {self.value} children = {self.children} props = {self.props})"
@@ -61,13 +59,13 @@ class ParentNode(HTMLNode):
 
     def to_html(self) -> str:
         if self.tag is None:
-            raise ValueError("invalid HTML: no value")
+            raise ValueError("invalid HTML: no tag")
 
         if self.children is None:
             raise ValueError("invalid HTML: ParentNode needs children")
 
         html: str = ""
         for child in self.children:
-            html += f"{child.to_html()}"
+            html += child.to_html()
         html = f"<{self.tag}{self.props_to_html()}>{html}</{self.tag}>"
         return html
