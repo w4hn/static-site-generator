@@ -2,10 +2,7 @@ import os
 from blocks_markdown import markdown_to_html_node, extract_title
 
 
-def generate_page(from_path: str, template_path: str, dest_path: str) -> None:
-    print(
-        f"Generating page from {from_path} to {dest_path} using {template_path}"
-    )
+def generate_page(from_path: str, template_path: str, dest_path: str, basepath: str) -> None:
 
     from_path_abs = os.path.abspath(from_path)
     template_path_abs = os.path.abspath(template_path)
@@ -20,11 +17,13 @@ def generate_page(from_path: str, template_path: str, dest_path: str) -> None:
     title = extract_title(content)
     new_content = template.replace("{{ Title }}", title)
     new_content = new_content.replace("{{ Content }}", html_content)
+    new_content = new_content.replace('href="/', f'href="{basepath}')
+    new_content = new_content.replace('src="/', f'src="{basepath}')
     with open(dest_path_abs, "w") as f:
         f.write(new_content)
 
 
-def generate_pages_recursive(from_path: str, template_path: str, dest_path: str) -> None:
+def generate_pages_recursive(from_path: str, template_path: str, dest_path: str, basepath: str) -> None:
     from_path_abs = os.path.abspath(from_path)
     dest_path_abs = os.path.abspath(dest_path)
 
@@ -35,10 +34,10 @@ def generate_pages_recursive(from_path: str, template_path: str, dest_path: str)
         if os.path.isdir(os.path.join(new_source_path)):
             new_dest_path = os.path.join(dest_path_abs, file)
             os.mkdir(new_dest_path)
-            generate_pages_recursive(new_source_path, template_path, new_dest_path)
+            generate_pages_recursive(new_source_path, template_path, new_dest_path, basepath)
         elif file.endswith(".md"):
             file = file.replace(".md", ".html")
             new_dest_path = os.path.join(dest_path_abs, file)
-            generate_page(new_source_path, template_path, new_dest_path)
+            generate_page(new_source_path, template_path, new_dest_path, basepath)
         else:
             raise ValueError("invalid filetype: not a markdown file")
