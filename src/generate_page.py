@@ -3,7 +3,6 @@ from blocks_markdown import markdown_to_html_node, extract_title
 
 
 def generate_page(from_path: str, template_path: str, dest_path: str, basepath: str) -> None:
-
     from_path_abs = os.path.abspath(from_path)
     template_path_abs = os.path.abspath(template_path)
     dest_path_abs = os.path.abspath(dest_path)

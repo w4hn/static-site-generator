@@ -11,11 +11,12 @@ destination = "./docs"
 
 
 def main():
-    if sys.argv[0]:
-        basepath = sys.argv[0]
-    else:
+    try:
+        basepath = sys.argv[1]
+    except:
         basepath = "/"
 
+    print(basepath)
     copy_to_dir(source, destination)
     generate_pages_recursive(page_source, page_template, page_destination, basepath)
 
